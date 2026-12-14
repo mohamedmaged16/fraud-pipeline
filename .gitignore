@@ -1,0 +1,6 @@
+venv/
+data/
+airflow/
+__pycache__/
+*.pyc
+models/

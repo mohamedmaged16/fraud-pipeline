@@ -4,3 +4,5 @@ airflow/
 __pycache__/
 *.pyc
 models/
+.env
+batch_log.txt

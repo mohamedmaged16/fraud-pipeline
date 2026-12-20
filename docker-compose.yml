@@ -1,0 +1,15 @@
+services:
+  airflow:
+    build: .
+    container_name: fraud-airflow
+    command: standalone
+    user: "${AIRFLOW_UID:-50000}:0"
+    ports:
+      - "8081:8080"
+      - "4040:4040"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/project/dags
+    working_dir: /opt/airflow/project
+    volumes:
+      - ./:/opt/airflow/project
